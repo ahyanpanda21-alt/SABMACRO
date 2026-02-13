@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #200000 0%, #0a0000 40%, #000000 100%);
+  font-family: monospace;
+  color: #00ff00;
+  cursor: none;
+}
+
+.terminal {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  padding: 30px;
+  font-size: 20px;
+  white-space: pre-line;
+  box-sizing: border-box;
+  text-shadow: 0 0 5px #00ff00;
+}
+
+.floatTab {
+  position: absolute;
+  padding: 8px 14px;
+  background: black;
+  color: red;
+  border: 2px solid red;
+  font-weight: bold;
+  box-shadow: 0 0 20px red;
+  animation: move linear infinite;
+}
+
+@keyframes move {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(80px,-60px); }
+  50% { transform: translate(-100px,60px); }
+  75% { transform: translate(60px,100px); }
+  100% { transform: translate(0,0); }
+}
+
+.shake {
+  animation: shakeScreen 0.05s infinite;
+}
+
+@keyframes shakeScreen {
+  0% { transform: translate(4px,4px); }
+  25% { transform: translate(-4px,-4px); }
+  50% { transform: translate(4px,-4px); }
+  75% { transform: translate(-4px,4px); }
+  100% { transform: translate(0,0); }
+}
+
+.flashRed {
+  animation: redFlash 0.2s infinite;
+}
+
+@keyframes redFlash {
+  0% { background-color: black; }
+  50% { background-color: darkred; }
+  100% { background-color: black; }
+}
+</style>
+</head>
+
+<body onclick="document.documentElement.requestFullscreen()">
+
+<script>
+let stage = 0;
+let spamSpeed = 70;
+
+function createPopup(text) {
+  let win = document.createElement("div");
+  win.style.position = "absolute";
+  win.style.top = Math.random() * (window.innerHeight - 100) + "px";
+  win.style.left = Math.random() * (window.innerWidth - 200) + "px";
+  win.style.color = "white";
+  win.style.background = "#111";
+  win.style.border = "2px solid red";
+  win.style.padding = "8px";
+  win.style.boxShadow = "0 0 15px red";
+  win.innerText = text;
+  document.body.appendChild(win);
+}
+
+let chaos = setInterval(() => {
+  stage++;
+
+  if (stage < 60) {
+    createPopup("Unknown anomaly detected...");
+  }
+
+  if (stage === 60) {
+    document.body.innerHTML = "";
+    document.body.style.background = "black";
+
+    let terminal = document.createElement("div");
+    terminal.className = "terminal";
+    terminal.id = "terminal";
+    terminal.innerText = "System initializing...\n";
+    document.body.appendChild(terminal);
+
+    startTerminal();
+    clearInterval(chaos);
+  }
+}, spamSpeed);
+
+function randomFile() {
+  return Math.random().toString(36).substring(2, 10);
+}
+
+function startTerminal() {
+  let terminal = document.getElementById("terminal");
+
+  let lines = [];
+  for (let i = 0; i < 50; i++) {
+    lines.push("Loading module: C:/Users/System/" + randomFile());
+  }
+
+  lines.push("WARNING: Suspicious activity detected.");
+  lines.push("Tracing IP address...");
+  lines.push("IP Logged: 192.168." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255));
+  lines.push("MACROS DETECTED.");
+  lines.push("Enabling enforcement mode...");
+
+  let i = 0;
+
+  let typing = setInterval(() => {
+    if (i < lines.length) {
+      terminal.innerText += lines[i] + "\n";
+      i++;
+    } else {
+      clearInterval(typing);
+      activateBanMode();
+    }
+  }, 120);
+}
+
+function activateBanMode() {
+  document.body.classList.add("shake");
+  document.body.classList.add("flashRed");
+
+  for (let i = 0; i < 40; i++) {
+    let tab = document.createElement("div");
+    tab.className = "floatTab";
+    tab.innerText = "MACROS ARE BANNED";
+    tab.style.top = Math.random() * window.innerHeight + "px";
+    tab.style.left = Math.random() * window.innerWidth + "px";
+    tab.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    document.body.appendChild(tab);
+  }
+
+  setTimeout(() => {
+    alert("ACCOUNT PERMANENTLY BANNED");
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
